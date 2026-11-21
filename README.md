@@ -61,7 +61,7 @@ The website serves as my personal hub where you can find:
 Clone the repository:
 
 ```bash
-git clone https://github.com/MarshMeadow/marshmeadow-website.git
+git clone https://github.com/MarshMeadow/marshmeadow.netlify.app.git
 ```
 
 Open `index.html` in your browser, or use a local web server.
