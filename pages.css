@@ -1,13 +1,13 @@
 /* Shared styles for content pages (notice, privacy, credits, sitemap, 404) — based on the Nekomo site theme. */
 :root {
-    --bg: #0c0508;
-    --surface: rgba(255, 92, 122, 0.05);
-    --surface-border: rgba(255, 92, 122, 0.14);
-    --accent: #e5395f;
-    --accent-bright: #ff5c7a;
-    --accent-deep: #8d2249;
-    --text: #f7ecf0;
-    --text-muted: #b9929f;
+    --bg: #0b0714;
+    --surface: rgba(167, 139, 250, 0.05);
+    --surface-border: rgba(167, 139, 250, 0.14);
+    --accent: #8b5cf6;
+    --accent-bright: #a78bfa;
+    --accent-deep: #5b21b6;
+    --text: #f3eefc;
+    --text-muted: #ab9fc7;
     --radius: 16px;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,7 +26,7 @@ h1, h2, h3, .logo-text { font-family: 'Outfit', 'Inter', sans-serif; }
 
 .bg-fx {
     position: fixed; inset: 0; z-index: -1;
-    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(229, 57, 95, 0.15), transparent 60%), var(--bg);
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(139, 92, 246, 0.15), transparent 60%), var(--bg);
 }
 .bg-fx::after {
     content: ''; position: absolute; inset: 0;
@@ -44,13 +44,13 @@ nav {
     padding: 14px 28px;
     background: rgba(12, 5, 8, 0.7);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255, 92, 122, 0.08);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.08);
 }
 .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
 .nav-logo img { width: 34px; height: 34px; border-radius: 8px; }
 .logo-text {
     font-size: 1.3rem; font-weight: 700;
-    background: linear-gradient(120deg, #ff7a95, var(--accent-bright) 50%, var(--accent-deep));
+    background: linear-gradient(120deg, #c4b5fd, var(--accent-bright) 50%, var(--accent-deep));
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .nav-links { display: flex; align-items: center; gap: 6px; }
@@ -58,8 +58,8 @@ nav {
     color: var(--text-muted); text-decoration: none; font-size: 0.92rem; font-weight: 500;
     padding: 8px 14px; border-radius: 10px; transition: color 0.2s, background 0.2s;
 }
-.nav-links a:hover { color: var(--text); background: rgba(255, 92, 122, 0.08); }
-.nav-links a.nk-current { color: var(--text); background: rgba(255, 92, 122, 0.12); }
+.nav-links a:hover { color: var(--text); background: rgba(167, 139, 250, 0.08); }
+.nav-links a.nk-current { color: var(--text); background: rgba(167, 139, 250, 0.12); }
 .nav-cta { background: linear-gradient(135deg, var(--accent-bright), var(--accent-deep)); color: #fff !important; font-weight: 600; }
 .nav-cta:hover { filter: brightness(1.15); }
 .nav-toggle {
@@ -73,7 +73,7 @@ nav {
     .nav-links {
         position: fixed; top: 64px; left: 12px; right: 12px;
         flex-direction: column; align-items: stretch; gap: 4px; padding: 12px;
-        border-radius: 16px; border: 1px solid rgba(255, 92, 122, 0.12);
+        border-radius: 16px; border: 1px solid rgba(167, 139, 250, 0.12);
         background: rgba(12, 5, 8, 0.97);
         backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
@@ -93,7 +93,7 @@ main.wide { max-width: 980px; }
 }
 h1 {
     margin-top: 10px; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -0.01em;
-    background: linear-gradient(120deg, #fff 20%, #ffb3c2 55%, var(--accent-bright));
+    background: linear-gradient(120deg, #fff 20%, #d8b4fe 55%, var(--accent-bright));
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .page-sub { margin-top: 14px; color: var(--text-muted); max-width: 620px; }
@@ -123,11 +123,11 @@ h1 {
 .legal-section a:hover, .callout a:hover { text-decoration: underline; }
 .legal-section code, .callout code {
     font-size: 0.85em; padding: 2px 6px; border-radius: 6px;
-    background: rgba(255, 92, 122, 0.1); color: var(--text);
+    background: rgba(167, 139, 250, 0.1); color: var(--text);
 }
 .callout {
     margin-top: 24px; padding: 16px 20px; border-radius: var(--radius);
-    border: 1px solid rgba(255, 92, 122, 0.3); background: rgba(229, 57, 95, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.3); background: rgba(139, 92, 246, 0.08);
     font-size: 0.9rem; color: var(--text-muted);
 }
 .callout strong { color: var(--text); }
@@ -144,7 +144,7 @@ h1 {
 .btn-row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Footer */
-footer { border-top: 1px solid rgba(255, 92, 122, 0.1); padding: 40px 24px; }
+footer { border-top: 1px solid rgba(167, 139, 250, 0.1); padding: 40px 24px; }
 .footer-inner { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
 .footer-brand { display: flex; align-items: center; gap: 10px; }
 .footer-brand img { width: 36px; border-radius: 8px; }

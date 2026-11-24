@@ -9,34 +9,34 @@
 
     var css = [
         '.nk-gate-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,3,6,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}',
-        '.nk-gate-card{width:100%;max-width:440px;background:#150910;border:1px solid rgba(255,92,122,0.25);border-radius:20px;padding:36px 32px;text-align:center;color:#f7ecf0;font-family:Inter,system-ui,sans-serif;box-shadow:0 24px 80px rgba(0,0,0,0.6),0 0 60px rgba(229,57,95,0.12);animation:nk-pop .35s ease;}',
+        '.nk-gate-card{width:100%;max-width:440px;background:#140c24;border:1px solid rgba(167,139,250,0.25);border-radius:20px;padding:36px 32px;text-align:center;color:#f3eefc;font-family:Inter,system-ui,sans-serif;box-shadow:0 24px 80px rgba(0,0,0,0.6),0 0 60px rgba(139,92,246,0.12);animation:nk-pop .35s ease;}',
         '@keyframes nk-pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}',
-        '.nk-gate-card img{width:84px;border-radius:16px;filter:drop-shadow(0 0 18px rgba(255,92,122,.35));}',
+        '.nk-gate-card img{width:84px;border-radius:16px;filter:drop-shadow(0 0 18px rgba(167,139,250,.35));}',
         '.nk-gate-card h2{font-family:Outfit,Inter,sans-serif;font-size:1.5rem;font-weight:700;margin-top:16px;letter-spacing:-.01em;}',
-        '.nk-gate-card p{font-size:.9rem;color:#b9929f;margin-top:8px;line-height:1.6;}',
-        '.nk-puzzle-q{font-family:Outfit,sans-serif;font-size:1.05rem;font-weight:600;color:#f7ecf0;margin:18px 0 16px;}',
-        '.nk-puzzle-q b{color:#ff5c7a;}',
+        '.nk-gate-card p{font-size:.9rem;color:#ab9fc7;margin-top:8px;line-height:1.6;}',
+        '.nk-puzzle-q{font-family:Outfit,sans-serif;font-size:1.05rem;font-weight:600;color:#f3eefc;margin:18px 0 16px;}',
+        '.nk-puzzle-q b{color:#a78bfa;}',
         '.nk-puzzle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}',
-        '.nk-puzzle-opt{font-size:1.9rem;line-height:1;padding:16px 0;background:rgba(255,92,122,.06);border:1px solid rgba(255,92,122,.2);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;}',
-        '.nk-puzzle-opt:hover{background:rgba(255,92,122,.14);border-color:rgba(255,92,122,.4);}',
+        '.nk-puzzle-opt{font-size:1.9rem;line-height:1;padding:16px 0;background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.2);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;}',
+        '.nk-puzzle-opt:hover{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.4);}',
         '.nk-puzzle-opt:active{transform:scale(.93);}',
-        '.nk-gate-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#ff5c7a,#8d2249);color:#fff;border:none;border-radius:12px;padding:12px 24px;font-family:Outfit,sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:filter .2s,transform .15s;}',
+        '.nk-gate-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#a78bfa,#5b21b6);color:#fff;border:none;border-radius:12px;padding:12px 24px;font-family:Outfit,sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:filter .2s,transform .15s;}',
         '.nk-gate-btn:hover{filter:brightness(1.15);}',
         '.nk-gate-btn:active{transform:scale(.97);}',
-        '.nk-gate-error{min-height:1.3em;margin-top:12px;font-size:.82rem;color:#ff7a95;}',
+        '.nk-gate-error{min-height:1.3em;margin-top:12px;font-size:.82rem;color:#c4b5fd;}',
         '.nk-gate-card.nk-shake{animation:nk-shake .4s ease;}',
         '@keyframes nk-shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}',
         '.nk-disclaimer-card{max-width:560px;max-height:85vh;display:flex;flex-direction:column;text-align:left;}',
         '.nk-disclaimer-card h2,.nk-disclaimer-card p{text-align:left;}',
-        '.nk-disclaimer-scroll{margin-top:16px;overflow-y:auto;padding-right:10px;font-size:.85rem;color:#b9929f;line-height:1.7;}',
-        '.nk-disclaimer-scroll h3{font-family:Outfit,sans-serif;color:#f7ecf0;font-size:.95rem;margin:16px 0 6px;}',
+        '.nk-disclaimer-scroll{margin-top:16px;overflow-y:auto;padding-right:10px;font-size:.85rem;color:#ab9fc7;line-height:1.7;}',
+        '.nk-disclaimer-scroll h3{font-family:Outfit,sans-serif;color:#f3eefc;font-size:.95rem;margin:16px 0 6px;}',
         '.nk-disclaimer-scroll h3:first-child{margin-top:0;}',
         '.nk-disclaimer-scroll p{margin-top:0;font-size:.85rem;}',
         '.nk-disclaimer-scroll::-webkit-scrollbar{width:8px;}',
-        '.nk-disclaimer-scroll::-webkit-scrollbar-thumb{background:rgba(255,92,122,.25);border-radius:4px;}',
+        '.nk-disclaimer-scroll::-webkit-scrollbar-thumb{background:rgba(167,139,250,.25);border-radius:4px;}',
         '.nk-disclaimer-actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;}',
-        '.nk-gate-btn-ghost{background:rgba(255,92,122,.07);border:1px solid rgba(255,92,122,.2);color:#f7ecf0;text-decoration:none;}',
-        '.nk-gate-btn-ghost:hover{background:rgba(255,92,122,.14);filter:none;}',
+        '.nk-gate-btn-ghost{background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.2);color:#f3eefc;text-decoration:none;}',
+        '.nk-gate-btn-ghost:hover{background:rgba(167,139,250,.14);filter:none;}',
         '@media (max-width:420px){.nk-gate-card{padding:28px 18px;}.nk-puzzle-opt{font-size:1.6rem;padding:12px 0;}}'
     ].join('\n');
 
@@ -139,7 +139,7 @@
             '  <p>By viewing this site you agree not to copy, redistribute, scrape, or abuse any content, images, code, or personal information found on these pages.</p>' +
             '  <h3>Contact</h3>' +
             '  <p>If you have questions or want to reach out, please use the public social links on this page. Do not attempt to bypass the security measures or access personal contact details without permission.</p>' +
-            '  <p>Full details are on the <a href="/notice" style="color:#ff5c7a">Notice &amp; Disclaimer page</a>.</p>' +
+            '  <p>Full details are on the <a href="/notice" style="color:#a78bfa">Notice &amp; Disclaimer page</a>.</p>' +
             '</div>' +
             '<div class="nk-disclaimer-actions">' +
             '  <button class="nk-gate-btn" type="button">I Understand</button>' +
