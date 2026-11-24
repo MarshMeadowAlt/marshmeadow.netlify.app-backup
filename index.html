@@ -502,7 +502,7 @@
                     <p>A curated index of anime, manga and fandom-related projects and resources, with a browsable front-end for the whole collection.</p>
                     <div class="project-links">
                         <a class="mini-btn primary" href="https://n3k0s-index.netlify.app/" target="_blank" rel="noopener"><svg><use href="#i-globe"/></svg> Website</a>
-                        <a class="mini-btn" href="https://github.com/Neko-s-Index" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                        <a class="mini-btn" href="https://github.com/Nekomo-App/Nekos-Index" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
                     </div>
                 </div>
                 <div class="card project-card reveal">
@@ -534,7 +534,7 @@
                     </div>
                     <p>A custom streaming client and toolset — I made and worked on KamyRoll TV, the Android TV version.</p>
                     <div class="project-links">
-                        <a class="mini-btn" href="https://github.com/KamyRoll/KamyRoll" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                        <a class="mini-btn" href="https://github.com/MarshMeadow/KamyTV" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
                     </div>
                 </div>
             </div>
@@ -770,11 +770,11 @@
                 var cached = getCached();
                 if (cached) return cached;
                 var res = await Promise.all([
-                    fetch('https://api.github.com/users/' + USER),
+                    fetch('https://api.github.com/users/' + USER).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
                     fetch('https://api.github.com/users/' + USER + '/repos?sort=updated&per_page=100')
                 ]);
-                if (!res[0].ok || !res[1].ok) throw new Error('GitHub API unavailable');
-                var data = { t: Date.now(), user: await res[0].json(), repos: await res[1].json() };
+                if (!res[1].ok) throw new Error('GitHub API unavailable');
+                var data = { t: Date.now(), user: await res[0], repos: await res[1].json() };
                 try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
                 return data;
             }
