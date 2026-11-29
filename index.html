@@ -19,6 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="/gate.js?v=1" defer></script>
     <script src="/theme.js?v=1" defer></script>
+    <script src="/social-gate.js?v=1" defer></script>
     <style>
         :root {
             --bg: #0b0714;
@@ -743,14 +744,6 @@
                     <div class="icon-box"><svg><use href="#i-instagram"/></svg></div>
                     <div><h3>Instagram</h3><p>@marshmeadow.n3k0</p></div>
                 </a>
-                <a class="card connect-card reveal" href="https://www.instagram.com/n3k0s_void404/" target="_blank" rel="noopener">
-                    <div class="icon-box"><svg><use href="#i-instagram"/></svg></div>
-                    <div><h3>Instagram</h3><p>@n3k0s_void404</p></div>
-                </a>
-                <a class="card connect-card reveal" href="https://www.instagram.com/glitched_n3k0404/" target="_blank" rel="noopener">
-                    <div class="icon-box"><svg><use href="#i-instagram"/></svg></div>
-                    <div><h3>Instagram</h3><p>@glitched_n3k0404</p></div>
-                </a>
                 <a class="card connect-card reveal" href="https://www.tiktok.com/@Marshmeadow2772" target="_blank" rel="noopener">
                     <div class="icon-box"><svg><use href="#i-music"/></svg></div>
                     <div><h3>TikTok</h3><p>@Marshmeadow2772</p></div>
@@ -790,25 +783,21 @@
             </div>
 
             <p class="connect-group-title reveal">Personal</p>
-            <div class="connect-grid">
-                <a class="card connect-card reveal" href="https://discord.com/users/Marshmeadow2772" target="_blank" rel="noopener" data-protected>
+            <div class="connect-grid" id="private-grid">
+                <a class="card connect-card reveal" href="https://discord.com/users/Marshmeadow2772" target="_blank" rel="noopener">
                     <div class="icon-box"><svg><use href="#i-discord"/></svg></div>
-                    <div><h3>Personal Discord <svg><use href="#i-lock"/></svg></h3><p>Private &middot; friends only</p></div>
+                    <div><h3>Discord</h3><p>Marshmeadow2772 &middot; preferred contact</p></div>
                 </a>
-                <a class="card connect-card reveal" href="tg://resolve?domain=marshmeadow_n3k0" data-protected>
+                <a class="card connect-card reveal" href="https://t.me/marshmeadow_n3k0" target="_blank" rel="noopener">
                     <div class="icon-box"><svg><use href="#i-telegram"/></svg></div>
-                    <div><h3>Telegram <svg><use href="#i-lock"/></svg></h3><p>@marshmeadow_n3k0</p></div>
+                    <div><h3>Telegram</h3><p>@marshmeadow_n3k0 &middot; preferred contact</p></div>
                 </a>
-                <a class="card connect-card reveal" href="https://www.instagram.com/lazy_neko404/" target="_blank" rel="noopener" data-protected>
-                    <div class="icon-box"><svg><use href="#i-instagram"/></svg></div>
-                    <div><h3>Instagram <svg><use href="#i-lock"/></svg></h3><p>@lazy_neko404</p></div>
-                </a>
-                <a class="card connect-card reveal" href="https://wa.me/lazy_neko404" target="_blank" rel="noopener" data-protected>
-                    <div class="icon-box"><svg><use href="#i-message"/></svg></div>
-                    <div><h3>WhatsApp <svg><use href="#i-lock"/></svg></h3><p>lazy_neko404</p></div>
+                <a class="card connect-card reveal private-lock" id="unlock-private" href="#" role="button">
+                    <div class="icon-box"><svg><use href="#i-lock"/></svg></div>
+                    <div><h3>Private links</h3><p>Hidden for privacy — pass a quick check to reveal</p></div>
                 </a>
             </div>
-            <p class="status-note reveal">Personal links ask for a quick human check first. Please don't abuse them — see the <a href="/notice">notice</a>.</p>
+            <p class="status-note reveal" id="private-note">Some personal accounts stay private until you pass a short human check — three quick puzzles, different every time. See the <a href="/notice">notice</a>.</p>
         </div>
     </section>
 
