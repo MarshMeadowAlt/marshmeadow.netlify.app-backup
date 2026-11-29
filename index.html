@@ -324,12 +324,34 @@
         .copyright { margin-top: 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); }
         .copyright span { color: var(--accent-bright); }
 
-        /* ---------- Reveal animation ---------- */
-        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.25s, box-shadow 0.25s; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        .card.reveal.visible:hover { transform: translateY(-4px); }
+        /* ---------- Entrance & reveal animations ---------- */
+        .h-in { opacity: 0; transform: translateY(26px) scale(0.95); }
+        body.loaded .h-in {
+            animation: hIn 0.85s cubic-bezier(.22, 1.36, .36, 1) both;
+            animation-delay: var(--d, 0s);
+        }
+        @keyframes hIn { to { opacity: 1; transform: none; } }
+        body.loaded .avatar-wrap.h-in {
+            animation: hIn 0.9s cubic-bezier(.22, 1.5, .36, 1) 0.05s both,
+                       float 4s ease-in-out 1s infinite;
+        }
+        body.loaded .scroll-hint.h-in {
+            animation: hIn 0.8s cubic-bezier(.22, 1.36, .36, 1) 0.95s both,
+                       float 3s ease-in-out 1.8s infinite;
+        }
+        nav { opacity: 0; transform: translateY(-14px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.22,1.28,.36,1); }
+        body.loaded nav { opacity: 1; transform: none; }
+        .bg-fx, .bg-grid { opacity: 0; transition: opacity 1.2s ease 0.15s; }
+        body.loaded .bg-fx, body.loaded .bg-grid { opacity: 1; }
+        .reveal { opacity: 0; transform: translateY(30px) scale(0.96); transition: opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.22,1.28,.36,1), border-color 0.25s, box-shadow 0.25s; transition-delay: var(--d, 0s); }
+        .reveal.visible { opacity: 1; transform: none; }
+        .card.reveal.visible:hover { transform: translateY(-6px) scale(1.015); border-color: rgba(167, 139, 250, 0.38); box-shadow: 0 18px 46px rgba(139, 92, 246, 0.2); }
+        a.card:active { transform: translateY(-2px) scale(0.97); transition-duration: 0.1s; }
+        .btn:hover { transform: translateY(-2px); }
+        .icon-box { transition: transform 0.35s cubic-bezier(.22,1.28,.36,1), box-shadow 0.3s; }
+        .card:hover .icon-box { transform: scale(1.14) rotate(-5deg); box-shadow: 0 0 22px rgba(167, 139, 250, 0.4); }
         @media (prefers-reduced-motion: reduce) {
-            .reveal { opacity: 1; transform: none; transition: none; }
+            .reveal, .h-in, nav, .bg-fx, .bg-grid { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
             .avatar-wrap, .scroll-hint, .badge .dot, .repo-skeleton { animation: none; }
         }
     </style>
@@ -392,15 +414,15 @@
 
     <!-- Hero -->
     <header class="hero">
-        <div class="avatar-wrap">
+        <div class="avatar-wrap h-in" style="--d:.05s">
             <img src="/Images/meadow-avatar.jpg" alt="Meadow / N3K0 avatar">
             <span class="avatar-status" title="Available for collaborations"></span>
         </div>
-        <div class="badge"><span class="dot"></span> Available for collaborations</div>
-        <h1>Meadow <span class="slash">/</span> N3K0</h1>
-        <p class="role">Indie Developer &middot; Coder &middot; Gamer</p>
-        <p class="tagline">Heyo! I'm an <b>indie developer</b>, coder and entrepreneur passionate about building <b>websites</b>, <b>Android &amp; Android TV apps</b>, and digital experiences — and a gamer who loves exploring new worlds and pushing boundaries in everything I create.</p>
-        <div class="hero-buttons">
+        <div class="badge h-in" style="--d:.2s"><span class="dot"></span> Available for collaborations</div>
+        <h1 class="h-in" style="--d:.32s">Meadow <span class="slash">/</span> N3K0</h1>
+        <p class="role h-in" style="--d:.46s">Indie Developer &middot; Coder &middot; Gamer</p>
+        <p class="tagline h-in" style="--d:.58s">Heyo! I'm an <b>indie developer</b>, coder and entrepreneur passionate about building <b>websites</b>, <b>Android &amp; Android TV apps</b>, and digital experiences — and a gamer who loves exploring new worlds and pushing boundaries in everything I create.</p>
+        <div class="hero-buttons h-in" style="--d:.72s">
             <a class="btn btn-primary" href="#projects">
                 <svg class="i"><use href="#i-briefcase"/></svg>
                 View my work
@@ -418,13 +440,13 @@
                 Telegram
             </a>
         </div>
-        <div class="hero-tags">
+        <div class="hero-tags h-in" style="--d:.84s">
             <span class="chip"><svg><use href="#i-code"/></svg> Entrep / Indie Dev</span>
             <span class="chip"><svg><use href="#i-lock"/></svg> Private person</span>
             <span class="chip"><svg><use href="#i-heart"/></svg> DMs open &amp; close at any time</span>
         </div>
-        <p class="quote">&ldquo;The only way to do great work is to love what you do.&rdquo; — stay true to your path</p>
-        <div class="scroll-hint">
+        <p class="quote h-in" style="--d:.94s">&ldquo;The only way to do great work is to love what you do.&rdquo; — stay true to your path</p>
+        <div class="scroll-hint h-in">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
     </header>
@@ -537,6 +559,100 @@
                         <a class="mini-btn" href="https://github.com/MarshMeadow/KamyTV" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
                     </div>
                 </div>
+                <div class="card project-card reveal">
+                    <div class="project-top">
+                        <div class="icon-box"><svg><use href="#i-phone"/></svg></div>
+                        <div><h3>NEX</h3><span class="project-role">Lead Developer</span></div>
+                    </div>
+                    <p>Nekomo Extension Exchange — manages repositories and extensions for Nekomo, Mihon, Aniyomi, CloudStream and Zangetsu, with backup &amp; restore for sources, APIs and preferences.</p>
+                    <div class="project-links">
+                        <a class="mini-btn primary" href="https://nekomoapp.netlify.app/nex.html" target="_blank" rel="noopener"><svg><use href="#i-globe"/></svg> Website</a>
+                        <a class="mini-btn" href="https://github.com/Nekomo-App/NEX" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                    </div>
+                </div>
+                <div class="card project-card reveal">
+                    <div class="project-top">
+                        <div class="icon-box"><svg><use href="#i-server"/></svg></div>
+                        <div><h3>NekoShield</h3><span class="project-role">Lead Developer</span></div>
+                    </div>
+                    <p>Private DNS filter &amp; ad-blocker for Android and Android TV — local VPN engine, DoT/DoH support, custom blocklists and per-app bypass.</p>
+                    <div class="project-links">
+                        <a class="mini-btn primary" href="https://nekomoapp.netlify.app/nekoshield.html" target="_blank" rel="noopener"><svg><use href="#i-globe"/></svg> Website</a>
+                        <a class="mini-btn" href="https://github.com/Nekomo-App/NekoShield" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                    </div>
+                </div>
+                <div class="card project-card reveal">
+                    <div class="project-top">
+                        <div class="icon-box"><svg><use href="#i-gamepad"/></svg></div>
+                        <div><h3>Neko-Run</h3><span class="project-role">Creator</span></div>
+                    </div>
+                    <p>A pixel cat runner game for Android — dodge cucumbers and crows, grab fish, chase the high score. Free &amp; open source.</p>
+                    <div class="project-links">
+                        <a class="mini-btn primary" href="https://nekomoapp.netlify.app/neko-run" target="_blank" rel="noopener"><svg><use href="#i-globe"/></svg> Website</a>
+                        <a class="mini-btn" href="https://github.com/Nekomo-App/Neko-Run" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                    </div>
+                </div>
+                <div class="card project-card reveal">
+                    <div class="project-top">
+                        <div class="icon-box"><svg><use href="#i-tv"/></svg></div>
+                        <div><h3>HimitsuX</h3><span class="project-role">Lead Developer</span></div>
+                    </div>
+                    <p>A modernised anime &amp; manga client in the Himitsu lineage — fully reworked extension ecosystem, community-driven, ships no sources.</p>
+                    <div class="project-links">
+                        <a class="mini-btn primary" href="https://nekomoapp.netlify.app/himitsux" target="_blank" rel="noopener"><svg><use href="#i-globe"/></svg> Website</a>
+                        <a class="mini-btn" href="https://github.com/Nekomo-App/HimitsuX" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                    </div>
+                </div>
+                <div class="card project-card reveal">
+                    <div class="project-top">
+                        <div class="icon-box"><svg><use href="#i-server"/></svg></div>
+                        <div><h3>Spotify Ads DNS List</h3><span class="project-role">Creator</span></div>
+                    </div>
+                    <p>A DNS blocklist for blocking Spotify ads — one of my most-starred repos, used with AdGuard, NextDNS and private-DNS setups.</p>
+                    <div class="project-links">
+                        <a class="mini-btn" href="https://github.com/MarshMeadow/Block-Spotify-ADS-DNS-List" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                    </div>
+                </div>
+                <div class="card project-card reveal">
+                    <div class="project-top">
+                        <div class="icon-box"><svg><use href="#i-repo"/></svg></div>
+                        <div><h3>Komori Archive</h3><span class="project-role">Creator</span></div>
+                    </div>
+                    <p>Unofficial community archive for Komori, the AniList-based anime tracking app — official links, legacy downloads and resources kept alive after it went quiet.</p>
+                    <div class="project-links">
+                        <a class="mini-btn" href="https://github.com/MarshMeadow/Unofficial-Komori-Repo" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                    </div>
+                </div>
+                <div class="card project-card reveal">
+                    <div class="project-top">
+                        <div class="icon-box"><svg><use href="#i-gamepad"/></svg></div>
+                        <div><h3>Ruffle Flash Player</h3><span class="project-role">Creator</span></div>
+                    </div>
+                    <p>Drop-in code to embed Flash games on any site using Ruffle — the open-source Flash Player emulator keeping old games alive.</p>
+                    <div class="project-links">
+                        <a class="mini-btn" href="https://github.com/MarshMeadow/Play-Flash-Game-With-Ruffle-On-Your-Site" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                    </div>
+                </div>
+                <div class="card project-card reveal">
+                    <div class="project-top">
+                        <div class="icon-box"><svg><use href="#i-tv"/></svg></div>
+                        <div><h3>Black TV Screen</h3><span class="project-role">Creator</span></div>
+                    </div>
+                    <p>A simple black-screen mode for TVs, desktops and mobile — perfect when you want a dark screen without turning the TV off, with a cute black cat for charm.</p>
+                    <div class="project-links">
+                        <a class="mini-btn" href="https://github.com/MarshMeadow/Black-TV-Screen" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                    </div>
+                </div>
+                <div class="card project-card reveal">
+                    <div class="project-top">
+                        <div class="icon-box"><svg><use href="#i-code"/></svg></div>
+                        <div><h3>This Website</h3><span class="project-role">Creator</span></div>
+                    </div>
+                    <p>The bio &amp; portfolio you're looking at right now — hand-built with vanilla HTML/CSS/JS, live GitHub data and a sprinkle of sakura. Fully open source.</p>
+                    <div class="project-links">
+                        <a class="mini-btn" href="https://github.com/MarshMeadow/marshmeadow.netlify.app" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -626,6 +742,14 @@
                 <a class="card connect-card reveal" href="https://www.instagram.com/marshmeadow.n3k0/" target="_blank" rel="noopener">
                     <div class="icon-box"><svg><use href="#i-instagram"/></svg></div>
                     <div><h3>Instagram</h3><p>@marshmeadow.n3k0</p></div>
+                </a>
+                <a class="card connect-card reveal" href="https://www.instagram.com/n3k0s_void404/" target="_blank" rel="noopener">
+                    <div class="icon-box"><svg><use href="#i-instagram"/></svg></div>
+                    <div><h3>Instagram</h3><p>@n3k0s_void404</p></div>
+                </a>
+                <a class="card connect-card reveal" href="https://www.instagram.com/glitched_n3k0404/" target="_blank" rel="noopener">
+                    <div class="icon-box"><svg><use href="#i-instagram"/></svg></div>
+                    <div><h3>Instagram</h3><p>@glitched_n3k0404</p></div>
                 </a>
                 <a class="card connect-card reveal" href="https://www.tiktok.com/@Marshmeadow2772" target="_blank" rel="noopener">
                     <div class="icon-box"><svg><use href="#i-music"/></svg></div>
@@ -782,9 +906,9 @@
                 var grid = document.getElementById('repos-grid');
                 var list = repos.filter(function (r) { return !r.fork && !r.archived && r.name !== USER; }).slice(0, 6);
                 if (!list.length) throw new Error('No repos');
-                grid.innerHTML = list.map(function (r) {
+                grid.innerHTML = list.map(function (r, i) {
                     var lang = r.language ? '<span><span class="lang-dot" style="background:' + (LANG_COLORS[r.language] || '#a78bfa') + '"></span>' + esc(r.language) + '</span>' : '';
-                    return '<a class="card repo-card reveal visible" href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' +
+                    return '<a class="card repo-card reveal" style="--d:' + (i * 0.07) + 's" href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' +
                         '<h3><svg><use href="#i-repo"/></svg>' + esc(r.name) + '</h3>' +
                         '<p>' + esc(r.description || 'No description provided.') + '</p>' +
                         '<div class="repo-meta">' + lang +
@@ -792,6 +916,7 @@
                         '<span><svg><use href="#i-fork"/></svg>' + r.forks_count + '</span>' +
                         '<span>Updated ' + timeAgo(r.pushed_at || r.updated_at) + '</span></div></a>';
                 }).join('');
+                grid.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
             }
             function renderFallback() {
                 document.getElementById('repos-grid').innerHTML =
@@ -806,6 +931,16 @@
                 }
                 renderRepos(data.repos);
             }).catch(renderFallback);
+
+            // Entrance — hero/nav/background animate in on load
+            document.body.classList.add('loaded');
+
+            // Staggered card reveals — each grid's cards pop in one-by-one
+            document.querySelectorAll('.about-grid, .projects-grid, .repos-grid, .skills-grid, .connect-grid').forEach(function (g) {
+                g.querySelectorAll('.reveal').forEach(function (el, i) {
+                    el.style.setProperty('--d', (i * 0.07) + 's');
+                });
+            });
 
             // Scroll reveal animations
             var observer = new IntersectionObserver(function (entries) {
