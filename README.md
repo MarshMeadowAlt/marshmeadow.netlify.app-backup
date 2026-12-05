@@ -2,10 +2,6 @@
 
 ---
 
-> **Backup/clone of [MarshMeadow/marshmeadow.netlify.app](https://github.com/MarshMeadow/marshmeadow.netlify.app)** — mirrored copy for archival; development happens on the original repo.
-
----
-
 # 🌿 MarshMeadow Website
 
 <p align="center">
